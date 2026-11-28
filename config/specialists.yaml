@@ -5,10 +5,33 @@ metadata:
 spec:
   provider: wagnerjfjunior/Blogs-sites-portais-seo
   ses_repository: wagnerjfjunior/Specialist-Engineering-System
-  adoption_status: UNRESOLVED
+  ses_resolution:
+    ref_rule: resolve_live_main
+    registry: projects/REGISTRY.md
+    adapter: projects/corretormelhoresimoveis/PROJECT_ADAPTER.md
+    archetype_registry: archetypes/REGISTRY.md
+    certification_ledger: docs/SPECIALIST_CERTIFICATION_STATUS.md
+    resolution: exact_project_then_adapter_then_exact_role_then_current_certification
+  adopted_roles:
+    - role: documentation_audit
+      archetype_id: documentation-auditor
+      adoption_status: ADOPTED
+      decision_date: 2026-11-28
+      boundary: documentation and evidence audit only; READ_ONLY
+      legacy_continuity: []
   documentary_gate:
     role: documentation_audit
     archetype_id: documentation-auditor
-    eligibility: RESOLVE_LIVE_BEFORE_GATE
+    binding: exact_head
+    eligibility: REQUIRE_CANONICAL_SES_REGISTRY_ADAPTER_AND_CERTIFICATION
   lifecycle_gate:
     owner: PROJECT_SFJM_GOVERNANCE
+    binding: exact_head_and_base
+  invariants:
+    unspecified_roles_not_adopted: true
+    no_automatic_future_adoption: true
+    adoption_is_not_execution: true
+    adoption_is_not_mutation_authority: true
+    unresolved_canonical_adapter_blocks_gate: true
+    candidate_registration_is_not_canonical_registration: true
+    legacy_registry_is_not_routing_authority: true

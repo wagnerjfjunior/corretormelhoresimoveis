@@ -1,0 +1,14 @@
+api_version: corretormelhoresimoveis/v1
+kind: SpecialistAdoption
+metadata:
+  project_id: corretormelhoresimoveis
+spec:
+  provider: wagnerjfjunior/Blogs-sites-portais-seo
+  ses_repository: wagnerjfjunior/Specialist-Engineering-System
+  adoption_status: UNRESOLVED
+  documentary_gate:
+    role: documentation_audit
+    archetype_id: documentation-auditor
+    eligibility: RESOLVE_LIVE_BEFORE_GATE
+  lifecycle_gate:
+    owner: PROJECT_SFJM_GOVERNANCE

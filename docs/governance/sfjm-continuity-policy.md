@@ -1,0 +1,3 @@
+# Política SFJM
+
+Main é fonte durável; estado volátil vem do GitHub live. Não registrar snapshots de gates ou autorizações em commits. Mudança de head invalida gates e autorizações anteriores; mudança de base invalida lifecycle e autorizações. Somente primeira transição aplicável. Vereditos PASS, PASS_WITH_RESIDUAL_RISK, BLOCK, INCONCLUSIVE. Evidência externa vinculada a revisões. Auditoria documental independente conforme SES, sem alegar adoção ou certificação ausente. LVI deve consumir código exato do GitHub; evidência LOCAL não equivale à produção. Preview apenas excepcional. Provider não detém autoridade sobre runtime do consumer.

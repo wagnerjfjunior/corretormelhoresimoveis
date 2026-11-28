@@ -1,0 +1,17 @@
+api_version: corretormelhoresimoveis/v1
+kind: Project
+metadata:
+  id: corretormelhoresimoveis
+spec:
+  canonical_repository: wagnerjfjunior/corretormelhoresimoveis
+  default_branch: main
+  canonical_url: https://www.corretormelhoresimoveis.com.br/
+  domain: real_estate
+  write_mode: pull_request
+  provider: wagnerjfjunior/Blogs-sites-portais-seo
+  resf_adoption: AVAILABLE_NOT_ADOPTED
+  development: LVI_LOCAL_LIVE_SYNC
+  preview_policy: explicit_exception_only
+  production_branch: main
+  sfjm: config/sfjm.yaml
+  workflow: .github/workflows/sfjm-ci.yml

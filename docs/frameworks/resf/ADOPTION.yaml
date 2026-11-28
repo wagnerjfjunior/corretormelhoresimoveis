@@ -1,0 +1,58 @@
+{
+  "framework": {
+    "id": "RESF",
+    "version": 1,
+    "lifecycle_at_adoption": "CANDIDATE",
+    "provider": "wagnerjfjunior/Blogs-sites-portais-seo",
+    "provider_ref": "a7a7d1cd6f475f052641a211c70f6ec9a30b2fdf"
+  },
+  "consumer": {
+    "project_id": "corretormelhoresimoveis",
+    "repository": "wagnerjfjunior/corretormelhoresimoveis",
+    "adoption_authority": "Wagner",
+    "adoption_date": "2026-11-28"
+  },
+  "applicability": {
+    "domain": "real_estate",
+    "project_type": "multibrand_real_estate_discovery_and_commercial_hub",
+    "status": "APPLICABLE"
+  },
+  "adoption": {
+    "mode": "SELECTIVE",
+    "modules": [
+      "RESF-INTELLIGENCE",
+      "RESF-PRODUCT-TRUTH",
+      "RESF-IA",
+      "RESF-SEARCH-CONTRACT",
+      "RESF-SEO",
+      "RESF-CONTENT",
+      "RESF-SCHEMA",
+      "RESF-GEO-AEO",
+      "RESF-LINKING",
+      "RESF-UX",
+      "RESF-PERFORMANCE",
+      "RESF-CONVERSION",
+      "RESF-TRACKING",
+      "RESF-CONSENT"
+    ]
+  },
+  "overrides": [],
+  "deferred_modules": [
+    "RESF-LEAD",
+    "RESF-CRM",
+    "RESF-ATTRIBUTION",
+    "RESF-PAID",
+    "RESF-QA",
+    "RESF-OBSERVABILITY"
+  ],
+  "rejected_modules": [],
+  "consumer_facts_source": "bootstrap/BOOTSTRAP_CANONICO.md; docs/search/R02_SEARCH_MEASUREMENT_CONTRACT.md; config/measurement.json; index.html",
+  "runtime_authority": "CONSUMER",
+  "known_gaps": [
+    "Market demand and SERP research not yet established; no ranking claim; homepage branded/discovery intent only.",
+    "Provider portfolio registry placement pending separate provider authorization; consumer thesis authorized.",
+    "GTM published version and tags not audited; release blocked until verified. Privacy controller/contact and policy require owner confirmation before analytics activation.",
+    "RESF-QA and OBSERVABILITY deferred because their prerequisite closure includes lead capture; ordinary consumer QA remains mandatory. C16 observations still required for GEO.",
+    "No catalog, lead, advertising, CRM or cross-domain identity implemented."
+  ]
+}

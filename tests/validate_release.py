@@ -25,11 +25,33 @@ assert page.lang=='pt-BR' and page.h1==1
 assert page.canonical==[url] and page.og==[url]
 assert len(page.ids)==len(set(page.ids))
 assert all(x[1:] in page.ids for x in page.links if x.startswith('#'))
-assert any(x.get('@type')=='WebSite' and x.get('url')==url for x in page.schema)
+nodes=[n for x in page.schema for n in x.get('@graph',[x])]
+assert any(x.get('@type')=='WebSite' and x.get('url')==url for x in nodes)
+assert any(x.get('@type')=='WebPage' and x.get('url')==url for x in nodes)
+assert len({x['@id'] for x in nodes})==len(nodes)
 assert 'corretoresmelhoresimoveis.com.br' not in html
 assert {'https://www.moretegra.com.br/','https://jordanacyrela.com.br/'} <= set(page.links)
 for name in ['bootstrap/BOOTSTRAP_CANONICO.md','handoffs/CURRENT.md','docs/PROJECT_STATUS.md','docs/NEXT_SAFE_ACTION.md','docs/BLOCKED_ACTIONS.md','docs/governance/sfjm-continuity-policy.md','config/project.yaml','config/specialists.yaml','config/sfjm.yaml']:
     assert Path(name).read_text().strip(), name
 config=json.loads(Path('vercel.json').read_text())
 assert config['git']['deploymentEnabled']=={'main':True,'*':False}
-print('Homepage and governance static checks passed')
+assert 'https://www.googletagmanager.com' not in html and 'googletagmanager.com/ns.html' not in html
+assert html.count('src="/assets/consent.js"')==1
+assert html.count('data-incorporadora=')==2
+assert 'id="cookie-settings"' in html and 'id="privacidade"' in html
+assert Path('favicon.svg').exists()
+assert 'Sitemap: '+url+'sitemap.xml' in Path('robots.txt').read_text()
+import xml.etree.ElementTree as ET
+root=ET.parse('sitemap.xml').getroot()
+assert [n.text for n in root.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]==[url]
+m=json.loads(Path('config/measurement.json').read_text())
+assert m['gtm_id']=='GTM-NG96WGN9' and m['measurement_id']=='G-8754X9G926'
+js=Path('assets/consent.js').read_text()
+assert m['gtm_id'] in js and 'const ENABLE_GTM=false' in js
+assert 'ad_storage:"denied"' in js and 'ad_user_data:"denied"' in js and 'ad_personalization:"denied"' in js
+assert 'if(!allowed()||started)return' in js
+adoption=json.loads(Path('docs/frameworks/resf/ADOPTION.yaml').read_text())
+assert adoption['framework']['provider_ref']=='a7a7d1cd6f475f052641a211c70f6ec9a30b2fdf'
+assert adoption['adoption']['mode']=='SELECTIVE'
+assert {'RESF-SEO','RESF-GEO-AEO','RESF-TRACKING','RESF-CONSENT'} <= set(adoption['adoption']['modules'])
+print('Homepage, SEO, consent safeguards and governance static checks passed')

@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /docs/
+Disallow: /config/
+Disallow: /tests/
+Disallow: /bootstrap/
+Disallow: /handoffs/
+Sitemap: https://www.corretormelhoresimoveis.com.br/sitemap.xml

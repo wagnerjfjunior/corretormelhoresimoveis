@@ -9,7 +9,8 @@ spec:
   domain: real_estate
   write_mode: pull_request
   provider: wagnerjfjunior/Blogs-sites-portais-seo
-  resf_adoption: AVAILABLE_NOT_ADOPTED
+  resf_adoption: SELECTIVE
+  resf_adoption_manifest: docs/frameworks/resf/ADOPTION.yaml
   development: LVI_LOCAL_LIVE_SYNC
   preview_policy: explicit_exception_only
   production_branch: main

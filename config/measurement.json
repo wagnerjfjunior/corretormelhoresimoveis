@@ -10,5 +10,6 @@
   "source": "Product Authority 2026-11-28; Windsor property connection corroborated",
   "mode": "basic",
   "gtm_activation": "BLOCKED_PENDING_CONTAINER_AND_PRIVACY_REVIEW",
-  "ads_enabled": false
+  "ads_enabled": false,
+  "consent_profile": "MoreNumTegra V3 granular"
 }

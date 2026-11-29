@@ -38,7 +38,7 @@ assert config['git']['deploymentEnabled']=={'main':True,'*':False}
 assert 'https://www.googletagmanager.com' not in html and 'googletagmanager.com/ns.html' not in html
 assert html.count('src="/assets/consent.js"')==1
 assert html.count('data-incorporadora=')==2
-assert 'id="cookie-settings"' in html and 'id="privacidade"' in html
+assert 'id="privacidade"' in html
 assert Path('favicon.svg').exists()
 assert 'Sitemap: '+url+'sitemap.xml' in Path('robots.txt').read_text()
 import xml.etree.ElementTree as ET
@@ -47,9 +47,12 @@ assert [n.text for n in root.findall('.//{http://www.sitemaps.org/schemas/sitema
 m=json.loads(Path('config/measurement.json').read_text())
 assert m['gtm_id']=='GTM-NG96WGN9' and m['measurement_id']=='G-8754X9G926'
 js=Path('assets/consent.js').read_text()
-assert m['gtm_id'] in js and 'const ENABLE_GTM=false' in js
+assert m['gtm_id'] in js and 'ENABLE_GTM=false' in js
 assert 'ad_storage:"denied"' in js and 'ad_user_data:"denied"' in js and 'ad_personalization:"denied"' in js
-assert 'if(!allowed()||started)return' in js
+assert 'Aceitar todos' in js and 'Recusar todos' in js and 'Personalizar preferências' in js
+assert 'version:3' in js and 'DAYS=365' in js and 'CLARITY=null' in js
+assert 'GTM-PGCR4R47' not in js and 'yyop6wf72m' not in js
+assert 'if(!ENABLE_GTM||!live||gtmStarted)return' in js
 adoption=json.loads(Path('docs/frameworks/resf/ADOPTION.yaml').read_text())
 assert adoption['framework']['provider_ref']=='a7a7d1cd6f475f052641a211c70f6ec9a30b2fdf'
 assert adoption['adoption']['mode']=='SELECTIVE'

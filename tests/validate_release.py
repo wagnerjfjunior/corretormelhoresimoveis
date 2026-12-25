@@ -27,7 +27,7 @@ assert len(page.ids)==len(set(page.ids))
 assert all(x[1:] in page.ids for x in page.links if x.startswith('#'))
 assert any(x.get('@type')=='WebSite' and x.get('url')==url for x in page.schema)
 assert 'corretoresmelhoresimoveis.com.br' not in html
-assert {'https://www.moretegra.com.br/','https://jordanacyrela.com.br/'} <= set(page.links)
+assert {'https://www.moretegra.com.br/','https://jordanacyrela.com.br/','https://www.morejardimdasperdizes.com.br/'} <= set(page.links)
 for name in ['bootstrap/BOOTSTRAP_CANONICO.md','handoffs/CURRENT.md','docs/PROJECT_STATUS.md','docs/NEXT_SAFE_ACTION.md','docs/BLOCKED_ACTIONS.md','docs/governance/sfjm-continuity-policy.md','config/project.yaml','config/specialists.yaml','config/sfjm.yaml']:
     assert Path(name).read_text().strip(), name
 config=json.loads(Path('vercel.json').read_text())
